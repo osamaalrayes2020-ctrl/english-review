@@ -7,7 +7,7 @@ var CHAPTERS = [
   window.ER_CH1, window.ER_CH2, window.ER_CH3, window.ER_CH4, window.ER_CH5,
   window.ER_CH6, window.ER_CH7, window.ER_CH8, window.ER_CH9, window.ER_CH10,
   window.ER_CH11, window.ER_CH12, window.ER_CH13, window.ER_CH14, window.ER_CH15,
-  window.ER_CH16, window.ER_CH17, window.ER_CH18, window.ER_CH19, window.ER_CH20
+  window.ER_CH16, window.ER_CH17, window.ER_CH18, window.ER_CH19, window.ER_CH20, window.ER_CH21
 ].filter(Boolean);
 
 /* ---------------- state ---------------- */
@@ -94,6 +94,46 @@ var R = {
     return w;
   },
 
+  write: function (b) {
+    var box = el('div', 'writebox');
+    box.appendChild(el('div', 'sec-h', '✍️ ' + esc(b.title || 'تدرّب على الكتابة')));
+    (b.items || []).forEach(function (it, idx) {
+      var card = el('div', 'writeitem');
+      card.appendChild(el('div', 'w-ar', esc((idx + 1) + '. ' + it.ar)));
+      var ta = el('textarea', 'w-in');
+      ta.placeholder = 'اكتب الترجمة الإنجليزية هنا...';
+      ta.dir = 'ltr';
+      card.appendChild(ta);
+      var row = el('div', 'w-row');
+      var chk = el('button', 'stepb gold w-b', 'تحقّق');
+      var hint = el('button', 'stepb w-b', 'تلميح');
+      var res = el('div', 'w-res');
+      function norm(x) { return String(x).toLowerCase().replace(/[.,!?;:'"()-]/g, ' ').replace(/\s+/g, ' ').trim(); }
+      chk.onclick = function () {
+        var mine = norm(ta.value), ref = norm(it.en);
+        if (!mine) { res.className = 'w-res bad'; res.textContent = 'اكتب إجابتك أولاً 😉'; return; }
+        if (mine === ref) {
+          res.className = 'w-res ok'; res.textContent = 'ممتاز! ترجمتك مطابقة تماماً 🎉';
+        } else {
+          var mw = mine.split(' '), rw = ref.split(' ');
+          var hit = rw.filter(function (w2) { return mw.indexOf(w2) !== -1; }).length;
+          var pct = Math.round((hit / rw.length) * 100);
+          res.className = 'w-res mid';
+          res.textContent = (pct >= 75 ? 'قريب جداً (' + pct + '٪)! قارن مع الإجابة النموذجية: ' : 'إجابتك مختلفة. الإجابة النموذجية: ') + it.en;
+        }
+      };
+      hint.onclick = function () {
+        var words = it.en.split(' ');
+        res.className = 'w-res mid';
+        res.textContent = 'يبدأ بـ: ' + words.slice(0, Math.max(2, Math.round(words.length / 3))).join(' ') + ' ...' + (it.hint ? ' — ' + it.hint : '');
+      };
+      row.appendChild(chk); row.appendChild(hint);
+      card.appendChild(row);
+      card.appendChild(res);
+      box.appendChild(card);
+    });
+    return box;
+  },
   compare: function (b) {
     var c = el('div', 'cmpb fadein glow');
     c.appendChild(el('div', 'ct', md(b.title)));
@@ -261,7 +301,7 @@ function renderHome() {
   var w = el('div', 'wrap fadein');
   var HOME_GROUPS = [
     ['حروف الجر — قاعدة الدوائر', ['ch1', 'ch2']],
-    ['القواعد الذهبية', ['ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch9', 'ch15', 'ch20']],
+    ['القواعد الذهبية', ['ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch9', 'ch15', 'ch20', 'ch21']],
     ['المفردات والمحادثة', ['ch8', 'ch14', 'ch16', 'ch18', 'ch19']],
     ['المهارات: ترجمة · قراءة · وقت', ['ch10', 'ch13', 'ch12']],
     ['التدريب والامتحان', ['ch11', 'ch17']]
@@ -289,6 +329,7 @@ function renderHome() {
   }
 
   w.appendChild(el('div', 'home-note', 'اضغط على أي كلمة إنجليزية لسماع نطقها 🔊 — التطبيق يعمل بدون إنترنت بعد أول فتحة'));
+  w.appendChild(el('div', 'home-note ver', 'الإصدار v5'));
   app.appendChild(w);
 }
 
@@ -340,13 +381,14 @@ function renderLearn(w, ch) {
   w.appendChild(el('div', 'noteb', md(ch.intro)));
 
   var ac = el('div', 'audiocard');
-  ac.appendChild(el('div', 'au-t', '🎧 الشرح الصوتي مع مينة'));
-  ac.appendChild(el('div', 'au-s', 'شرح الدرس كأن حدا قاعد جنبك — الصوت بيُحمَّل بس لما تضغط تشغيل'));
   var au = el('audio');
   au.controls = true;
   au.preload = 'none';
   au.src = 'audio/' + ch.id + '.mp3';
+  var pb = el('button', 'playbtn', '▶  اضغط هنا واسمع شرح الدرس بصوت مينة');
+  pb.onclick = function () { au.style.display = 'block'; pb.style.display = 'none'; au.play(); };
   au.addEventListener('error', function () { ac.style.display = 'none'; });
+  ac.appendChild(pb);
   ac.appendChild(au);
   w.appendChild(ac);
 

@@ -1,5 +1,5 @@
 /* Comprehensive English Review — service worker. Cache prefix er- (scoped; never touch other apps' caches). */
-const CACHE = 'er-v4';
+const CACHE = 'er-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -25,6 +25,7 @@ const ASSETS = [
   './content/ch18.js',
   './content/ch19.js',
   './content/ch20.js',
+  './content/ch21.js',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'

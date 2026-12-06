@@ -9,20 +9,34 @@ window.ER_CH9 = {
   intro: 'الترجمة الحرفية من العربي بتكسر الترتيب. الإنجليزية ليها ترتيبين ثابتين ما بيتغيّروا: ترتيب الصفات قبل الاسم، وترتيب الظروف آخر الجملة. احفظهم كسلمتين وبتبني أي جملة صح.',
   sections: [
     {
-      id: 'c9s1', title: 'سلّم الصفات: OSACM',
+      id: 'c9s1', title: 'سلّم الصفات الكامل: OSASCOMP (الثمانية)',
       blocks: [
-        { t: 'p', ar: 'لما يكون في كم صفة قبل اسم واحد، الترتيب ثابت: **Opinion رأي → Size حجم → Age عمر → Color لون → Material مادة**. احفظها: رأي - حجم - عمر - لون - مادة. وبعدها الاسم مباشرة.' },
-        { t: 'table', title: 'سلّم الصفات', cols: ['الترتيب', 'النوع', 'أمثلة'], rows: [
-          ['1', 'رأي Opinion', 'beautiful, nice, lovely'],
-          ['2', 'حجم Size', 'big, small, tall'],
-          ['3', 'عمر Age', 'old, new, young'],
-          ['4', 'لون Color', 'black, red, white'],
-          ['5', 'مادة Material', 'leather, wooden, plastic']
-        ], note: 'مثال كامل: a beautiful (1) black (4) leather (5) bag — حقيبة جلدية سوداء جميلة' },
-        { t: 'card', tag: 'those three beautiful old houses', ar: 'الكمية (three) بتيجي أول شي، بعدين السلّم عادي: three → beautiful → old → houses' },
-        { t: 'note', ar: 'لاحظ: بالعربي منحكي "حقيبة جلدية سوداء جميلة" — الترتيب معكوس تماماً! هاد سبب أغلب الأخطاء. عوّد لسانك يمشي على السلّم الإنجليزي.' }
+        { t: 'p', ar: 'لما يكون في كم صفة قبل اسم واحد، الترتيب ثابت وما بيتغير أبداً، والقاعدة الكاملة **ثماني خانات** مش خمسة. احفظ الاختصار **OSASCOMP** كأغنية: Opinion رأي → Size حجم → Age عمر → Shape شكل → Color لون → Origin أصل → Material مادة → Purpose غرض → وبعدين الاسم.' },
+        { t: 'table', title: 'السلّم الكامل بالثمان خانات', cols: ['#', 'النوع', 'السؤال', 'أمثلة'], rows: [
+          ['1', 'رأي Opinion', 'شو رأيك فيه؟', 'beautiful, lovely, terrible'],
+          ['2', 'حجم Size', 'قديش كبير؟', 'big, small, tall, tiny'],
+          ['3', 'عمر Age', 'قديش عمره؟', 'old, new, ancient, young'],
+          ['4', 'شكل Shape', 'شكله إيش؟', 'round, square, oval'],
+          ['5', 'لون Color', 'لونه إيش؟', 'black, red, golden'],
+          ['6', 'أصل Origin', 'من وين؟', 'Palestinian, Italian, American'],
+          ['7', 'مادة Material', 'من إيش مصنوع؟', 'leather, wooden, plastic'],
+          ['8', 'غرض Purpose', 'لإيش مستعمل؟', 'walking (shoes), sleeping (bag)']
+        ], note: 'الغرض دايماً آخر خانة قبل الاسم: a walking stick, a sleeping bag. الكمية والإشارة (three, those) قبل السلّم كله.' },
+        { t: 'group', title: 'أمثلة بتتدرج بالصعوبة', items: [
+          { en: 'a beautiful black leather bag', ar: 'رأي(1) لون(5) مادة(7) — حقيبة جلدية سوداء جميلة' },
+          { en: 'those three beautiful old houses', ar: 'إشارة + كمية + رأي(1) عمر(3)' },
+          { en: 'a small round wooden table', ar: 'حجم(2) شكل(4) مادة(7) — طاولة خشبية مستديرة صغيرة' },
+          { en: 'an old Italian sports car', ar: 'عمر(3) أصل(6) غرض(8) — سيارة رياضية إيطالية قديمة' },
+          { en: 'my lovely new red Palestinian cotton shirt', ar: 'رأي عمر لون أصل مادة — خمس خانات بجملة واحدة' }
+        ]},
+        { t: 'note', ar: 'قاعدة ذهبية: بالامتحان نادر بيجيبوا أكتر من 3-4 صفات. المهم تعرف **مين قبل مين**: الرأي دايماً أول، والغرض دايماً آخر قبل الاسم. ولاحظ إنه الترتيب معكوس عن العربي تماماً — هاد سبب أغلب الأخطاء.' }
       ],
       quiz: [
+        { s: 'رتّب: a ___ table (wooden / round / small)', a: 'small round wooden', pool: ['small round wooden', 'round small wooden', 'wooden small round', 'small wooden round'], why: 'حجم(2) ← شكل(4) ← مادة(7)' },
+        { s: 'رتّب: an ___ car (Italian / old / sports)', a: 'old Italian sports', pool: ['old Italian sports', 'Italian old sports', 'sports old Italian', 'old sports Italian'], why: 'عمر(3) ← أصل(6) ← غرض(8)' },
+        { s: 'رتّب: a ___ shirt (cotton / new / lovely)', a: 'lovely new cotton', pool: ['lovely new cotton', 'new lovely cotton', 'cotton lovely new', 'lovely cotton new'], why: 'رأي(1) ← عمر(3) ← مادة(7)' },
+        { s: 'أي جملة صحيحة؟', a: 'a beautiful big old house', pool: ['a beautiful big old house', 'a big beautiful old house', 'an old big beautiful house', 'a beautiful old big house'], why: 'رأي ← حجم ← عمر' },
+        { s: 'الغرض (purpose) بييجي...', a: 'آخر خانة قبل الاسم', pool: ['آخر خانة قبل الاسم', 'أول خانة', 'بعد اللون مباشرة', 'قبل الرأي'], why: 'walking shoes, sleeping bag — الغرض ملاصق للاسم' },
         { type: 'order', words: ['those', 'three', 'beautiful', 'old', 'houses'], a: 'those three beautiful old houses', why: 'three (كمية) + beautiful (رأي) + old (عمر) + houses' },
         { type: 'order', words: ['a', 'beautiful', 'black', 'leather', 'bag'], a: 'a beautiful black leather bag', why: 'beautiful رأي (1) → black لون (4) → leather مادة (5)' },
         { type: 'order', words: ['two', 'big', 'new', 'cars'], a: 'two big new cars', why: 'two (كمية) + big (حجم) + new (عمر) + cars' },
