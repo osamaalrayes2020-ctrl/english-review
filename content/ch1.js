@@ -144,6 +144,17 @@ window.ER_CH1 = {
         ]}
       ]
     }
+    ,
+    {
+      id: 'c1s8', title: 'بونص: across x through (من اختبار المعلم)',
+      blocks: [
+        { t: 'compare', title: 'الفرق بصورة واحدة', rows: [
+          { en: 'She walked across the street.', ar: 'across = من جهة لجهة فوق سطح (شارع، جسر، ساحة)' },
+          { en: 'She travelled through the tunnel.', ar: 'through = من داخل شيء محاط (نفق، غابة، مدينة)' }
+        ]},
+        { t: 'note', ar: 'الصورة الذهنية: across تخيّل خط مستقيم فوق سطح مفتوح. through تخيّل نفسك جوّا أنبوب أو بين أشياء تحيط فيك. النفق محاط من كل جهة → through.' }
+      ]
+    }
   ],
   quiz: [
     { s: 'She lives ___ Gaza.', a: 'in', why: 'مدينة = مساحة مغلقة → IN' },
@@ -163,6 +174,8 @@ window.ER_CH1 = {
     { s: 'He arrived ___ time for the meeting, before it started.', a: 'in', why: 'in time = مبكرًا بما يكفي قبل البداية' },
     { s: 'I study ___ night.', a: 'at', why: 'استثناء: at night ولا نقول in the night' },
     { s: 'We rest ___ the weekend. (British English)', a: 'at', why: 'البريطانية at the weekend — الأمريكية on the weekend' },
-    { s: 'We go to the beach ___ summer.', a: 'in', why: 'فصل = فترة طويلة → IN' }
+    { s: 'We go to the beach ___ summer.', a: 'in', why: 'فصل = فترة طويلة → IN' },
+    { s: 'She travelled ___ the tunnel.', a: 'through', why: 'النفق محاط من كل الجهات → through مش across' },
+    { s: 'He swam ___ the river.', a: 'across', why: 'من ضفة لضفة فوق سطح → across' }
   ]
 };
