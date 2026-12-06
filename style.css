@@ -430,6 +430,6 @@ details.stepidx a.cur{color:var(--gold);font-weight:800}
 .karaoke{margin:0 0 12px}
 .k-play{width:100%;padding:11px;border-radius:14px;border:2px solid var(--gold,#b8860b);background:linear-gradient(180deg,#fff8e7,#f7ead0);color:#1b2a4a;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}
 .k-play.playing{background:linear-gradient(180deg,#f3dfa8,#ecd291)}
-.k-script{margin-top:10px;padding:12px 14px;background:#fffdf6;border:1.5px solid #e6d9b8;border-radius:14px;font-size:16.5px;line-height:2.05;text-align:right}
-.kw{border-radius:6px;padding:1px 2px;transition:background .15s,color .15s;cursor:pointer}
-.kw.on{background:#c9a227;color:#16223c;font-weight:800}
+.k-script{margin-top:10px;padding:14px 16px;background:linear-gradient(180deg,#14203c,#1b2a4a);border:1.5px solid #c9a227;border-radius:14px;font-size:16.5px;line-height:2.1;text-align:right;box-shadow:0 4px 18px rgba(20,32,60,.25)}
+.kw{color:rgba(240,234,218,.55);border-radius:6px;padding:1px 2px;transition:color .15s,text-shadow .15s;cursor:pointer}
+.kw.on{color:#ffd76a;font-weight:800;text-shadow:0 0 10px rgba(255,215,106,.75),0 0 22px rgba(255,190,60,.4)}
