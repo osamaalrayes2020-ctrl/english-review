@@ -1,10 +1,11 @@
 /* Comprehensive English Review — service worker. Cache prefix er- (scoped; never touch other apps' caches). */
-const CACHE = 'er-v10';
+const CACHE = 'er-v11';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
   './app.js',
+  './voice.js',
   './content/ch1.js',
   './content/ch2.js',
   './content/ch3.js',

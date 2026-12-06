@@ -412,11 +412,98 @@ function renderChapter() {
   app.appendChild(w);
 }
 
+
+// ---- Karaoke narration player (per-step) ----
+var K_CURRENT = null; // the one karaoke player currently playing
+
+function buildKaraoke(sec, s, chId) {
+  var text = (window.ER_VOICE || {})[s.id];
+  if (!text) return null;
+  var ready = window.ER_AUDIO_READY || [];
+  if (ready.indexOf(s.id) === -1) return null;
+  // file naming: audio/chX_sY.mp3 from section id cXsY
+  var mp3 = 'audio/' + s.id.replace(/^c(\d+)/, 'ch$1_') + '.mp3';
+
+  var wrap = el('div', 'karaoke');
+  var btn = el('button', 'k-play', '▶ اسمع شرح الخطوة');
+  var box = el('div', 'k-script');
+  box.style.display = 'none';
+  var au = el('audio');
+  au.preload = 'none';
+  au.src = mp3;
+
+  var words = text.split(/\s+/).filter(function (w) { return w.length; });
+  var spans = words.map(function (w) {
+    var sp = el('span', 'kw', esc(w));
+    box.appendChild(sp);
+    box.appendChild(document.createTextNode(' '));
+    return sp;
+  });
+  // cumulative char weights
+  var cum = [], total = 0;
+  words.forEach(function (w) { total += w.length + 1; cum.push(total); });
+  function wordAt(frac) {
+    var target = frac * total;
+    for (var i = 0; i < cum.length; i++) { if (target <= cum[i]) return i; }
+    return cum.length - 1;
+  }
+  var cur = -1;
+  function paint() {
+    if (!au.duration) return;
+    var wi = wordAt(Math.min(au.currentTime / au.duration, 0.999));
+    if (wi !== cur) {
+      if (cur >= 0 && spans[cur]) spans[cur].classList.remove('on');
+      if (spans[wi]) spans[wi].classList.add('on');
+      cur = wi;
+    }
+  }
+  var raf = null;
+  function loop() { paint(); raf = requestAnimationFrame(loop); }
+  au.addEventListener('play', function () {
+    box.style.display = 'block';
+    btn.classList.add('playing');
+    btn.textContent = '⏸ أوقف الشرح';
+    if (K_CURRENT && K_CURRENT !== au) K_CURRENT.pause();
+    K_CURRENT = au;
+    if (raf) cancelAnimationFrame(raf);
+    loop();
+  });
+  au.addEventListener('pause', function () {
+    btn.classList.remove('playing');
+    btn.textContent = '▶ كمّل الشرح';
+    if (raf) { cancelAnimationFrame(raf); raf = null; }
+  });
+  au.addEventListener('ended', function () {
+    btn.classList.remove('playing');
+    btn.textContent = '↺ اسمع الشرح من جديد';
+    spans.forEach(function (sp) { sp.classList.remove('on'); });
+    cur = -1;
+  });
+  au.addEventListener('error', function () { wrap.style.display = 'none'; });
+  // tap a word to seek proportionally
+  spans.forEach(function (sp, i) {
+    sp.addEventListener('click', function () {
+      if (!au.duration) return;
+      var start = i === 0 ? 0 : cum[i - 1];
+      au.currentTime = (start / total) * au.duration;
+    });
+  });
+  btn.onclick = function () {
+    if (au.paused) { au.play(); } else { au.pause(); }
+  };
+  wrap.appendChild(btn);
+  wrap.appendChild(au);
+  wrap.appendChild(box);
+  sec.appendChild(wrap);
+}
+// ---- end karaoke ----
+
 function renderSectionCard(w, ch, si) {
   var s = ch.sections[si];
   var sec = el('div', 'sec');
   sec.id = s.id;
   sec.appendChild(el('div', 'sec-h', esc(s.title)));
+  buildKaraoke(sec, s, ch.id);
   s.blocks.forEach(function (b) { if (R[b.t]) sec.appendChild(R[b.t](b)); });
   if (s.quiz && s.quiz.length) {
     var qb = el('button', 'submitb gold', 'اختبر نفسك: ' + s.title + ' (' + s.quiz.length + ' سؤال)');
