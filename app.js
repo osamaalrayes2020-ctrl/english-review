@@ -286,6 +286,53 @@ function chapterCard(ch) {
   c.onclick = function () { view = { name: 'chapter', ch: ch.id, tab: 'learn', step: 0 }; render(); window.scrollTo(0, 0); };
   return c;
 }
+/* ---------------- install prompt ---------------- */
+var deferredInstall = null;
+function inStandaloneMode() {
+  return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+}
+function isIosDevice() { return /iphone|ipad|ipod/i.test(navigator.userAgent); }
+window.addEventListener('beforeinstallprompt', function (e) {
+  e.preventDefault();
+  deferredInstall = e;
+  showInstallBanner('android');
+});
+window.addEventListener('appinstalled', function () {
+  store.set('er.installed', true);
+  var b = document.getElementById('installb'); if (b) b.remove();
+});
+window.ER_SHOW_INSTALL = null;
+function showInstallBanner(kind) {
+  if (store.get('er.installed', false) || inStandaloneMode()) return;
+  var dis = store.get('er.install.dismissed', 0);
+  if (dis && Date.now() - dis < 3 * 24 * 3600 * 1000) return;
+  if (document.getElementById('installb')) return;
+  var b = el('div', 'installb');
+  b.id = 'installb';
+  var x = el('button', 'i-x', '✕');
+  x.onclick = function () { store.set('er.install.dismissed', Date.now()); b.remove(); };
+  b.appendChild(x);
+  b.appendChild(el('div', 'i-t', '📲 ثبّت التطبيق على شاشتك الرئيسية'));
+  b.appendChild(el('div', 'i-s', kind === 'ios'
+    ? 'عندك آيفون؟ اضغط زر المشاركة (المربع مع السهم لفوق) وبعدين "Add to Home Screen" — بيصير عندك كأنه تطبيق عادي'
+    : 'بيفتح بدون إنترنت وبدون شريط المتصفح — كأنه تطبيق عادي على تلفونك'));
+  if (kind !== 'ios') {
+    var btn = el('button', 'i-btn', 'تثبيت الآن');
+    btn.onclick = function () {
+      if (!deferredInstall) { b.remove(); return; }
+      deferredInstall.prompt();
+      deferredInstall.userChoice.then(function () { deferredInstall = null; b.remove(); });
+    };
+    b.appendChild(btn);
+  } else {
+    var ok = el('button', 'i-btn', 'تمام، فهمت');
+    ok.onclick = function () { store.set('er.install.dismissed', Date.now()); b.remove(); };
+    b.appendChild(ok);
+  }
+  document.body.appendChild(b);
+}
+window.ER_SHOW_INSTALL = showInstallBanner;
+
 function renderHome() {
   var app = document.getElementById('app');
   app.innerHTML = '';
@@ -331,6 +378,8 @@ function renderHome() {
   w.appendChild(el('div', 'home-note', 'اضغط على أي كلمة إنجليزية لسماع نطقها 🔊 — التطبيق يعمل بدون إنترنت بعد أول فتحة'));
   w.appendChild(el('div', 'home-note ver', 'الإصدار v5'));
   app.appendChild(w);
+  if (isIosDevice()) setTimeout(function () { showInstallBanner('ios'); }, 1200);
+  else if (deferredInstall) setTimeout(function () { showInstallBanner('android'); }, 1200);
 }
 
 /* ---------------- chapter ---------------- */
