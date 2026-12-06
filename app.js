@@ -7,7 +7,7 @@ var CHAPTERS = [
   window.ER_CH1, window.ER_CH2, window.ER_CH3, window.ER_CH4, window.ER_CH5,
   window.ER_CH6, window.ER_CH7, window.ER_CH8, window.ER_CH9, window.ER_CH10,
   window.ER_CH11, window.ER_CH12, window.ER_CH13, window.ER_CH14, window.ER_CH15,
-  window.ER_CH16, window.ER_CH17
+  window.ER_CH16, window.ER_CH17, window.ER_CH18, window.ER_CH19
 ].filter(Boolean);
 
 /* ---------------- state ---------------- */
@@ -262,7 +262,7 @@ function renderHome() {
   var HOME_GROUPS = [
     ['حروف الجر — قاعدة الدوائر', ['ch1', 'ch2']],
     ['القواعد الذهبية', ['ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch9', 'ch15']],
-    ['المفردات والمحادثة', ['ch8', 'ch14', 'ch16']],
+    ['المفردات والمحادثة', ['ch8', 'ch14', 'ch16', 'ch18', 'ch19']],
     ['المهارات: ترجمة · قراءة · وقت', ['ch10', 'ch13', 'ch12']],
     ['التدريب والامتحان', ['ch11', 'ch17']]
   ];

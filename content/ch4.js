@@ -77,7 +77,9 @@ window.ER_CH4 = {
           { en: 'lose my temper', ar: 'فقدت أعصابي' },
           { en: 'fly off the handle', ar: 'فقدت أعصابي (تعبير اصطلاحي)' },
           { en: 'blow up', ar: 'انفجرت غضباً' },
-          { en: 'I almost lost my temper', ar: 'كدت أفقد أعصابي' }
+          { en: 'I almost lost my temper', ar: 'كدت أفقد أعصابي' },
+          { en: 'I kept my temper', ar: 'حافظت على أعصابي (العكس تماماً)' },
+          { en: 'be quiet', ar: 'اسكت / اهدأ' }
         ]},
         { t: 'group', title: 'عائلة "الاستفزاز والتحمّل"', items: [
           { en: "Don't provoke me", ar: 'لا تستفزني' },

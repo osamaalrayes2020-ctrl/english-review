@@ -48,6 +48,49 @@ window.ER_CH3 = {
       ]
     },
     {
+      id: 'c3s1b', title: 'استخدامات a/an المتقدمة (من لوح المعلمة)',
+      blocks: [
+        { t: 'group', title: 'not a single = ولا واحد', items: [
+          { en: 'Not a single person complained.', ar: 'ولا شخص اشتكى = not even one' },
+          { en: "There isn't a single reason to justify his behavior.", ar: 'ولا سبب واحد يبرّر تصرفه' },
+          { en: 'Not a single student failed the exam.', ar: 'ولا طالب رسب' },
+          { en: "He didn't make a single mistake.", ar: 'ولا غلطة واحدة عمل' }
+        ]},
+        { t: 'group', title: 'a/an + صفات الشخصية (وصف الناس)', items: [
+          { en: 'He is a very ambitious person.', ar: 'شخص طموح جداً' },
+          { en: 'She is a responsible employee.', ar: 'موظفة مسؤولة' },
+          { en: 'He is an independent thinker.', ar: 'مفكر مستقل' }
+        ]},
+        { t: 'compare', title: 'الأسماء المجرّدة: عام ولا محدد؟', rows: [
+          { en: 'Experience is important.', ar: 'الخبرة بشكل عام → بدون أداة' },
+          { en: 'It was a valuable experience.', ar: 'تجربة واحدة محددة → a' },
+          { en: 'Beauty is subjective.', ar: 'الجمال كمفهوم → بدون أداة' },
+          { en: 'She has a natural beauty.', ar: 'جمال محدد موصوف → a' }
+        ]},
+        { t: 'note', ar: 'القاعدة: الاسم المجرّد (experience, beauty, life) لما نحكي عنه **كمفهوم عام** بدون أداة. لما نوصف **حالة واحدة منه** ياخد a/an.' },
+        { t: 'group', title: 'تعابير اصطلاحية فيها a (احفظها قطعة واحدة)', items: [
+          { en: 'have a good time', ar: 'يقضي وقت حلو' },
+          { en: 'take a break', ar: 'ياخد استراحة' },
+          { en: 'make a difference', ar: 'يحدث فرق' },
+          { en: 'give it a try', ar: 'جرّبها / اعطها محاولة' }
+        ]},
+        { t: 'group', title: 'تعابير الكمية + a (مع أسماء ما بتنعد)', items: [
+          { en: 'a piece of advice / information', ar: 'نصيحة / معلومة (قطعة من)' },
+          { en: 'a loaf of bread', ar: 'رغيف خبز' },
+          { en: 'a glass of water', ar: 'كاسة مي' },
+          { en: 'a bit of luck', ar: 'شوية حظ' },
+          { en: 'a great deal of money', ar: 'مبلغ كبير من المصاري' }
+        ]}
+      ],
+      quiz: [
+        { s: '___ student passed the test. (ولا واحد)', a: 'Not a single', pool: ['Not a single', 'Not one of', 'No a', 'Not any single'], why: 'not a single = ولا واحد، تعبير ثابت' },
+        { s: 'She is ___ ambitious person.', a: 'a very', pool: ['a very', 'an very', 'very', 'the very'], why: 'a + very (صوت V ساكن) + صفة + اسم' },
+        { s: '___ is important for any job.', a: 'Experience', pool: ['Experience', 'An experience', 'The experience', 'A experience'], why: 'مفهوم عام → بدون أداة' },
+        { s: "Let's ___ and continue later.", a: 'take a break', pool: ['take a break', 'take break', 'make a break', 'do a break'], why: 'تعبير ثابت: take a break' },
+        { s: 'Can I give you ___?', a: 'a piece of advice', pool: ['a piece of advice', 'an advice', 'advices', 'a advice'], why: 'advice ما بينعد → a piece of advice' }
+      ]
+    },
+    {
       id: 'c3s2', title: 'متى نستخدم the؟',
       blocks: [
         { t: 'p', ar: 'the تعني: إحنا الاثنين عارفانين عن أي واحد منحكي. أول مرة تذكر الشيء خذ a، وثاني مرة خذ the لأنه صار معروف بيناتنا.' },
