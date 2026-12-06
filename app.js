@@ -1,9 +1,14 @@
-/* Comprehensive English Review — engine
-   Data-driven: chapters register on window.ER_CH*. New chapters = one content file + one <script> tag. */
+/* Comprehensive English Review — engine v2
+   Data-driven chapters + premium effects + quiz types: choice, wrongpart (wp), order */
 (function () {
 'use strict';
 
-var CHAPTERS = [window.ER_CH1, window.ER_CH2].filter(Boolean);
+var CHAPTERS = [
+  window.ER_CH1, window.ER_CH2, window.ER_CH3, window.ER_CH4, window.ER_CH5,
+  window.ER_CH6, window.ER_CH7, window.ER_CH8, window.ER_CH9, window.ER_CH10,
+  window.ER_CH11, window.ER_CH12, window.ER_CH13, window.ER_CH14, window.ER_CH15,
+  window.ER_CH16, window.ER_CH17
+].filter(Boolean);
 
 /* ---------------- state ---------------- */
 var store = {
@@ -12,10 +17,8 @@ var store = {
   },
   set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
-var progress = store.get('er.progress', {});   // {chId:{best:0-100,done:bool}}
-var mistakes = store.get('er.mistakes', []);    // [{ch,idx}]
-
-var view = { name: 'home' }; // {name:'home'} | {name:'chapter',ch,tab} | {name:'mistakes'}
+var progress = store.get('er.progress', {});
+var view = { name: 'home' };
 
 /* ---------------- helpers ---------------- */
 function el(tag, cls, html) {
@@ -25,6 +28,8 @@ function el(tag, cls, html) {
   return e;
 }
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+/* **gold highlight** markup */
+function md(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<mark>$1</mark>'); }
 function speak(text) {
   try {
     if (!('speechSynthesis' in window)) return;
@@ -39,13 +44,13 @@ function starsStr(n) { return '★★★'.slice(0, n) + '☆☆☆'.slice(0, 3 -
 
 /* ---------------- block renderers ---------------- */
 var R = {
-  p: function (b) { return el('div', 'p', esc(b.ar)); },
-  note: function (b) { return el('div', 'noteb', esc(b.ar)); },
+  p: function (b) { return el('div', 'p', md(b.ar)); },
+  note: function (b) { return el('div', 'noteb', md(b.ar)); },
 
   card: function (b) {
-    var c = el('div', 'cardb fadein');
+    var c = el('div', 'cardb fadein glow');
     c.appendChild(el('span', 'tag', esc(b.tag)));
-    c.appendChild(el('div', 'ar', esc(b.ar)));
+    c.appendChild(el('div', 'ar', md(b.ar)));
     if (b.ex && b.ex.length) {
       var row = el('div', 'exrow');
       b.ex.forEach(function (x) {
@@ -59,13 +64,13 @@ var R = {
   },
 
   group: function (b) {
-    var g = el('div', 'groupb fadein');
-    if (b.title) g.appendChild(el('div', 'gt', esc(b.title)));
+    var g = el('div', 'groupb fadein glow');
+    if (b.title) g.appendChild(el('div', 'gt', md(b.title)));
     b.items.forEach(function (it) {
       var row = el('div', 'gitem');
       var e = el('span', 'e', esc(it.en));
       e.onclick = function () { speak(it.en); };
-      row.appendChild(el('span', 'a', esc(it.ar || '')));
+      row.appendChild(el('span', 'a', md(it.ar || '')));
       row.appendChild(e);
       g.appendChild(row);
     });
@@ -74,15 +79,15 @@ var R = {
 
   pairs: function (b) {
     var w = el('div', 'fadein');
-    if (b.title) w.appendChild(el('div', 'p', esc(b.title)));
+    if (b.title) w.appendChild(el('div', 'p', md(b.title)));
     var p = el('div', 'pairs');
     b.rows.forEach(function (it) {
-      var d = el('div', 'pair');
+      var d = el('div', 'pair glow');
       var e = el('div', 'e', esc(it.en));
       e.style.cursor = 'pointer';
       e.onclick = function () { speak(it.en); };
       d.appendChild(e);
-      d.appendChild(el('div', 'a', esc(it.ar)));
+      d.appendChild(el('div', 'a', md(it.ar)));
       p.appendChild(d);
     });
     w.appendChild(p);
@@ -90,14 +95,14 @@ var R = {
   },
 
   compare: function (b) {
-    var c = el('div', 'cmpb fadein');
-    c.appendChild(el('div', 'ct', esc(b.title)));
+    var c = el('div', 'cmpb fadein glow');
+    c.appendChild(el('div', 'ct', md(b.title)));
     b.rows.forEach(function (r) {
       var row = el('div', 'row');
       var e = el('div', 'e', esc(r.en));
       e.onclick = function () { speak(r.en); };
       row.appendChild(e);
-      row.appendChild(el('div', 'a', esc(r.ar)));
+      row.appendChild(el('div', 'a', md(r.ar)));
       c.appendChild(row);
     });
     return c;
@@ -105,15 +110,15 @@ var R = {
 
   table: function (b) {
     var w = el('div', 'tbw fadein');
-    if (b.title) w.appendChild(el('div', 'gt', esc(b.title)));
-    if (b.note) w.appendChild(el('div', 'tn', esc(b.note)));
+    if (b.title) w.appendChild(el('div', 'gt', md(b.title)));
+    if (b.note) w.appendChild(el('div', 'tn', md(b.note)));
     var t = el('table', 'tb');
     var tr = el('tr');
     b.cols.forEach(function (h) { tr.appendChild(el('th', '', esc(h))); });
     t.appendChild(tr);
     b.rows.forEach(function (r) {
       var tr2 = el('tr');
-      r.forEach(function (cell) { tr2.appendChild(el('td', '', esc(cell))); });
+      r.forEach(function (cell) { tr2.appendChild(el('td', '', md(cell))); });
       t.appendChild(tr2);
     });
     w.appendChild(t);
@@ -126,7 +131,7 @@ var R = {
     b.groups.forEach(function (g) {
       var d = el('div', 'mapg');
       d.appendChild(el('span', 'lbl', esc(g.label)));
-      if (g.q) d.appendChild(el('div', 'q', esc(g.q)));
+      if (g.q) d.appendChild(el('div', 'q', md(g.q)));
       var vals = el('div', 'vals');
       g.items.forEach(function (it) {
         var r = el('button', 'rv', esc(it));
@@ -143,8 +148,26 @@ var R = {
     return m;
   },
 
+  reading: function (b) {
+    var c = el('div', 'cmpb fadein glow');
+    c.appendChild(el('div', 'ct', esc(b.title)));
+    b.paras.forEach(function (p) {
+      var d = el('div', 'row');
+      var e = el('div', 'e read-par', esc(p));
+      e.onclick = function () { speak(p); };
+      d.appendChild(e);
+      c.appendChild(d);
+    });
+    c.appendChild(el('div', 'hint', 'اضغط على أي فقرة لسماعها 🔊'));
+    return c;
+  },
+
   circles: function () {
     var w = el('div', 'circles fadein');
+    var wrap = el('div', 'circ-wrap');
+    wrap.appendChild(el('div', 'radiate r1'));
+    wrap.appendChild(el('div', 'radiate r2'));
+    wrap.appendChild(el('div', 'radiate r3'));
     var DATA = {
       in:  { lbl: 'IN',  d: 'الدائرة الكبيرة — داخل مساحة أو منطقة', items: ['Room', 'House', 'City', 'Country', 'Forest', 'Desert', 'Water'] },
       on:  { lbl: 'ON',  d: 'الدائرة المتوسطة — على سطح أو خط أو منصة', items: ['Table', 'Wall', 'Floor', 'Road', 'Beach', 'Island', 'Bus', 'Internet'] },
@@ -159,7 +182,7 @@ var R = {
       { k: 'on',  r: 66,  fill: '#e9dfbe', stroke: '#b8933d', sw: 2,   ty: 82,  tf: '#1c2340' },
       { k: 'at',  r: 34,  fill: '#1c2340', stroke: '#c9a227', sw: 2.5, ty: 119, tf: '#c9a227' }
     ];
-    var info = el('div', 'circ-info');
+    var info = el('div', 'circ-info glow');
     function show(k) {
       var d = DATA[k];
       info.innerHTML = '';
@@ -196,7 +219,8 @@ var R = {
       g.addEventListener('click', function () { show(c.k); });
       svg.appendChild(g);
     });
-    w.appendChild(svg);
+    wrap.appendChild(svg);
+    w.appendChild(wrap);
     show('in');
     w.appendChild(info);
     return w;
@@ -204,6 +228,24 @@ var R = {
 };
 
 /* ---------------- home ---------------- */
+function chapterCard(ch) {
+  var c = el('button', 'chapter-card glow');
+  c.appendChild(el('span', 'num en', 'PART ' + ch.num));
+  c.appendChild(el('div', 't', esc(ch.title)));
+  c.appendChild(el('div', 'a', esc(ch.ar)));
+  c.appendChild(el('div', 's', esc(ch.sub)));
+  var p = progress[ch.id];
+  var pr = el('div', 'prog');
+  if (p && p.done) {
+    pr.appendChild(el('span', 'stars-disp', starsStr(starsFor(p.best))));
+    pr.appendChild(el('span', 'pct', 'أفضل نتيجة: ' + p.best + '٪'));
+  } else {
+    pr.appendChild(el('span', 'pct', 'لم يُختبر بعد — ابدأ الآن'));
+  }
+  c.appendChild(pr);
+  c.onclick = function () { view = { name: 'chapter', ch: ch.id, tab: 'learn' }; render(); window.scrollTo(0, 0); };
+  return c;
+}
 function renderHome() {
   var app = document.getElementById('app');
   app.innerHTML = '';
@@ -217,29 +259,28 @@ function renderHome() {
   app.appendChild(h);
 
   var w = el('div', 'wrap fadein');
-  CHAPTERS.forEach(function (ch) {
-    var c = el('button', 'chapter-card');
-    c.appendChild(el('span', 'num en', 'PART ' + ch.num));
-    c.appendChild(el('div', 't', esc(ch.title)));
-    c.appendChild(el('div', 'a', esc(ch.ar)));
-    c.appendChild(el('div', 's', esc(ch.sub)));
-    var p = progress[ch.id];
-    var pr = el('div', 'prog');
-    if (p && p.done) {
-      pr.appendChild(el('span', 'stars-disp', starsStr(starsFor(p.best))));
-      pr.appendChild(el('span', 'pct', 'أفضل نتيجة: ' + p.best + '٪'));
-    } else {
-      pr.appendChild(el('span', 'pct', 'لم يُختبر بعد — ابدأ الآن'));
-    }
-    c.appendChild(pr);
-    c.onclick = function () { view = { name: 'chapter', ch: ch.id, tab: 'learn' }; render(); window.scrollTo(0, 0); };
-    w.appendChild(c);
+  var HOME_GROUPS = [
+    ['حروف الجر — قاعدة الدوائر', ['ch1', 'ch2']],
+    ['القواعد الذهبية', ['ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch9', 'ch15']],
+    ['المفردات والمحادثة', ['ch8', 'ch14', 'ch16']],
+    ['المهارات: ترجمة · قراءة · وقت', ['ch10', 'ch13', 'ch12']],
+    ['التدريب والامتحان', ['ch11', 'ch17']]
+  ];
+  var shown = {};
+  HOME_GROUPS.forEach(function (g) {
+    var chs = g[1].map(chapterById).filter(Boolean);
+    if (!chs.length) return;
+    w.appendChild(el('div', 'cathead', esc(g[0])));
+    chs.forEach(function (ch) {
+      shown[ch.id] = true;
+      w.appendChild(chapterCard(ch));
+    });
   });
+  CHAPTERS.forEach(function (ch) { if (!shown[ch.id]) w.appendChild(chapterCard(ch)); });
 
-  // mistakes entry
   var mk = store.get('er.mistakes', []);
   if (mk.length) {
-    var mb = el('button', 'chapter-card');
+    var mb = el('button', 'chapter-card glow');
     mb.appendChild(el('span', 'num', '✎'));
     mb.appendChild(el('div', 'a', 'مراجعة أخطائي'));
     mb.appendChild(el('div', 's', mk.length + ' سؤال غلطت فيهم قبل — رجّعهم وثبّتهم'));
@@ -268,7 +309,7 @@ function renderChapter() {
   var tabs = el('div', 'tabs');
   [['learn', 'تعلّم'], ['maps', 'الخرائط'], ['quiz', 'اختبر نفسك']].forEach(function (tb) {
     var b = el('button', 'tab' + (view.tab === tb[0] ? ' on' : ''), tb[1]);
-    b.onclick = function () { view.tab = tb[0]; renderChapter(); window.scrollTo(0, 0); };
+    b.onclick = function () { view.tab = tb[0]; quizState = (view.tab === 'quiz') ? quizState : null; renderChapter(); window.scrollTo(0, 0); };
     tabs.appendChild(b);
   });
   h.appendChild(tabs);
@@ -282,8 +323,7 @@ function renderChapter() {
 }
 
 function renderLearn(w, ch) {
-  w.appendChild(el('div', 'noteb', esc(ch.intro)));
-  // section quick-nav
+  w.appendChild(el('div', 'noteb', md(ch.intro)));
   var nav = el('div', 'sec-nav');
   ch.sections.forEach(function (s, i) {
     var a = el('a', '', esc((i + 1) + '. ' + s.title));
@@ -297,11 +337,8 @@ function renderLearn(w, ch) {
     sec.id = s.id;
     sec.appendChild(el('div', 'sec-h', esc(s.title)));
     s.blocks.forEach(function (b) { if (R[b.t]) sec.appendChild(R[b.t](b)); });
-    // small per-section quiz teaser
     if (s.quiz && s.quiz.length) {
-      var qb = el('button', 'submitb', 'اختبر نفسك: ' + s.title + ' (' + s.quiz.length + ' سؤال)');
-      qb.style.background = 'var(--gold2)';
-      qb.style.color = 'var(--navy)';
+      var qb = el('button', 'submitb gold', 'اختبر نفسك: ' + s.title + ' (' + s.quiz.length + ' سؤال)');
       qb.onclick = function () { startQuiz(ch, [si]); };
       sec.appendChild(qb);
     }
@@ -309,9 +346,11 @@ function renderLearn(w, ch) {
     w.appendChild(el('div', 'stars-sep', '✦ ✦ ✦'));
   });
 
-  var done = el('button', 'submitb', 'خلّصت الشرح — خليني أختبر كل الفصل');
-  done.onclick = function () { startQuiz(ch, null); };
-  w.appendChild(done);
+  if (ch.quiz && ch.quiz.length) {
+    var done = el('button', 'submitb', 'خلّصت الشرح — خليني أختبر كل الفصل');
+    done.onclick = function () { startQuiz(ch, null); };
+    w.appendChild(done);
+  }
 }
 
 function renderMaps(w, ch) {
@@ -321,7 +360,6 @@ function renderMaps(w, ch) {
       if (b.t === 'map') w.appendChild(R.map(b));
     });
   });
-  // also render compare tables as recall material
   ch.sections.forEach(function (s) {
     s.blocks.forEach(function (b) {
       if (b.t === 'compare') w.appendChild(R.compare(b));
@@ -332,34 +370,46 @@ function renderMaps(w, ch) {
 /* ---------------- quiz ---------------- */
 var quizState = null;
 
-function startQuiz(ch, secIdxs) {
-  var qs = [];
-  if (secIdxs) {
+function startQuiz(ch, secIdxs, customQs) {
+  var qs;
+  if (customQs) qs = customQs;
+  else if (secIdxs) {
+    qs = [];
     secIdxs.forEach(function (i) { qs = qs.concat(ch.sections[i].quiz || []); });
   } else {
     qs = ch.quiz.slice();
   }
-  quizState = { chId: ch.id, qs: qs, ans: {}, done: false, secIdxs: secIdxs };
-  view = { name: 'chapter', ch: ch.id, tab: 'quiz' };
+  quizState = { chId: ch.id, qs: qs, ans: {}, order: {}, done: false, secIdxs: secIdxs };
+  if (view.name !== 'chapter' || view.ch !== ch.id) view = { name: 'chapter', ch: ch.id, tab: 'quiz' };
+  else view.tab = 'quiz';
   render();
   window.scrollTo(0, 0);
 }
 
+function isCorrect(q, i) {
+  if (q.type === 'order') {
+    var picked = (quizState.order[i] || []).join(' ');
+    return picked.toLowerCase() === q.a.toLowerCase();
+  }
+  return quizState.ans[i] === q.a;
+}
+
 function renderQuiz(w, ch) {
   if (!quizState || quizState.chId !== ch.id) {
-    // landing: choose full chapter quiz
-    w.appendChild(el('div', 'noteb', 'الاختبار الكامل: كل أسئلة الفصل. النتيجة والإجابات تظهر بعد ما تسلّم كل الأسئلة — مش سؤال سؤال.'));
+    w.appendChild(el('div', 'noteb', 'النتيجة والإجابات بتظهر بعد ما تسلّم كل الأسئلة — مش سؤال سؤال.'));
     ch.sections.forEach(function (s, i) {
       if (!s.quiz || !s.quiz.length) return;
-      var b = el('button', 'chapter-card');
+      var b = el('button', 'chapter-card glow');
       b.appendChild(el('div', 'a', esc(s.title)));
       b.appendChild(el('div', 's', s.quiz.length + ' سؤال'));
       b.onclick = function () { startQuiz(ch, [i]); };
       w.appendChild(b);
     });
-    var all = el('button', 'submitb', 'ابدأ الاختبار الكامل (' + ch.quiz.length + ' سؤال)');
-    all.onclick = function () { startQuiz(ch, null); };
-    w.appendChild(all);
+    if (ch.quiz && ch.quiz.length) {
+      var all = el('button', 'submitb', 'ابدأ الاختبار الكامل (' + ch.quiz.length + ' سؤال)');
+      all.onclick = function () { startQuiz(ch, null); };
+      w.appendChild(all);
+    }
     return;
   }
 
@@ -369,9 +419,10 @@ function renderQuiz(w, ch) {
   var correct = 0;
 
   if (done) {
-    qs.forEach(function (q, i) { if (quizState.ans[i] === q.a) correct++; });
+    qs.forEach(function (q, i) { if (isCorrect(q, i)) correct++; });
     var pct = Math.round(100 * correct / qs.length);
-    var rb = el('div', 'resultb fadein');
+    var rb = el('div', 'resultb fadein' + (pct >= 90 ? ' epic' : ''));
+    if (pct >= 90) rb.appendChild(el('div', 'party', '🎉'));
     rb.appendChild(el('div', 'big', pct + '٪'));
     rb.appendChild(el('div', 'st', starsStr(starsFor(pct))));
     rb.appendChild(el('div', 'msg',
@@ -380,20 +431,18 @@ function renderQuiz(w, ch) {
       pct >= 50 ? 'نصف الطريق — ارجع للخرائط وكرّر' :
                   'لا تقلق — ارجع للشرح خطوة خطوة وحاول مرة ثانية'));
     w.appendChild(rb);
-    // persist progress (full quiz only counts for chapter stars)
-    if (!quizState.secIdxs) {
+    if (!quizState.secIdxs && !quizState.mistakesMode) {
       var p = progress[ch.id] || { best: 0, done: false };
       p.done = true;
       p.best = Math.max(p.best, pct);
       progress[ch.id] = p;
       store.set('er.progress', progress);
     }
-    // persist mistakes
     var mk = store.get('er.mistakes', []);
     qs.forEach(function (q, i) {
       var key = ch.id + ':' + (q._gid != null ? q._gid : i);
       var existing = mk.filter(function (m) { return m.key === key; })[0];
-      if (quizState.ans[i] !== q.a) {
+      if (!isCorrect(q, i)) {
         if (!existing) mk.push({ key: key, ch: ch.id, q: q });
       } else if (existing) {
         mk = mk.filter(function (m) { return m.key !== key; });
@@ -401,7 +450,7 @@ function renderQuiz(w, ch) {
     });
     store.set('er.mistakes', mk);
     var again = el('button', 'submitb', 'أعد الاختبار');
-    again.onclick = function () { startQuiz(ch, quizState.secIdxs); };
+    again.onclick = function () { startQuiz(ch, quizState.secIdxs, quizState.mistakesMode ? qs : null); };
     w.appendChild(again);
   }
 
@@ -411,45 +460,11 @@ function renderQuiz(w, ch) {
       lastSec = q.sec;
       w.appendChild(el('div', 'seclabel', esc(q.sec)));
     }
-    var card = el('div', 'qcard' + (done ? ' revitem' : ''));
-    card.appendChild(el('span', 'qn', String(i + 1)));
-    var sent = esc(q.s).replace('___', '<span class="gap">______</span>');
-    card.appendChild(el('div', 'qs', sent));
-    var opts = el('div', 'opts');
-    var olist = q.pool || pool || [];
-    olist.forEach(function (op) {
-      var label = op === 'Ø' ? 'بدون حرف' : op;
-      var b = el('button', 'opt', esc(label));
-      if (!done) {
-        if (quizState.ans[i] === op) b.classList.add('sel');
-        b.onclick = function () {
-          quizState.ans[i] = op;
-          render();
-        };
-      } else {
-        b.disabled = true;
-        if (op === q.a) b.classList.add('ok');
-        else if (quizState.ans[i] === op) b.classList.add('bad');
-      }
-      opts.appendChild(b);
-    });
-    card.appendChild(opts);
-    if (done) {
-      var ua = el('div', 'ua');
-      var mine = quizState.ans[i];
-      if (mine === q.a) {
-        ua.appendChild(el('span', 'okc', '✓ إجابتك صحيحة'));
-      } else {
-        ua.appendChild(el('span', 'badc', '✗ إجابتك: ' + (mine ? (mine === 'Ø' ? 'بدون حرف' : mine) : 'بدون إجابة') + ' — الصحيح: ' + (q.a === 'Ø' ? 'بدون حرف' : q.a)));
-      }
-      card.appendChild(ua);
-      card.appendChild(el('div', 'why', '💡 ' + esc(q.why)));
-    }
-    w.appendChild(card);
+    w.appendChild(renderQuestion(ch, q, i, done, pool));
   });
 
   if (!done) {
-    var answered = Object.keys(quizState.ans).length;
+    var answered = countAnswered(qs);
     var sb = el('button', 'submitb', 'سلّم الإجابات (' + answered + '/' + qs.length + ')');
     sb.onclick = function () {
       quizState.done = true;
@@ -458,6 +473,139 @@ function renderQuiz(w, ch) {
     };
     w.appendChild(sb);
   }
+}
+
+function countAnswered(qs) {
+  var n = 0;
+  qs.forEach(function (q, i) {
+    if (q.type === 'order') { if ((quizState.order[i] || []).length === q.words.length) n++; }
+    else if (quizState.ans[i] != null) n++;
+  });
+  return n;
+}
+
+function renderQuestion(ch, q, i, done, pool) {
+  var right = done && isCorrect(q, i);
+  var card = el('div', 'qcard' + (done ? ' revitem' + (right ? ' cel' : '') : ''));
+  card.appendChild(el('span', 'qn', String(i + 1)));
+
+  if (q.type === 'wp') {
+    // find-the-wrong-part: sentence shown with A/B/C/D segments highlighted
+    card.appendChild(el('div', 'qt', 'حدّد الجزء الغلط:'));
+    var sent = el('div', 'qs wps');
+    q.parts.forEach(function (p, pi) {
+      if (pi > 0) sent.appendChild(document.createTextNode(' '));
+      var seg = el('span', 'wpseg', esc(p));
+      var letter = 'ABCD'[pi];
+      seg.setAttribute('data-l', letter);
+      if (done) {
+        if (letter === q.a) seg.classList.add('ok');
+        else if (quizState.ans[i] === letter) seg.classList.add('bad');
+      }
+      sent.appendChild(seg);
+    });
+    card.appendChild(sent);
+    renderLetterOpts(card, q, i, done);
+  } else if (q.type === 'order') {
+    card.appendChild(el('div', 'qt', esc(q.qt || 'رتّب الكلمات:')));
+    renderOrder(card, q, i, done);
+  } else {
+    var sent2 = esc(q.s).replace('___', '<span class="gap">______</span>');
+    card.appendChild(el('div', 'qs', sent2));
+    var opts = el('div', 'opts');
+    (q.pool || pool || []).forEach(function (op) {
+      var label = op === 'Ø' ? 'بدون حرف' : op;
+      var b = el('button', 'opt', esc(label));
+      if (!done) {
+        if (quizState.ans[i] === op) b.classList.add('sel');
+        b.onclick = function () { quizState.ans[i] = op; render(); };
+      } else {
+        b.disabled = true;
+        if (op === q.a) b.classList.add('ok');
+        else if (quizState.ans[i] === op) b.classList.add('bad');
+      }
+      opts.appendChild(b);
+    });
+    card.appendChild(opts);
+  }
+
+  if (done) {
+    var ua = el('div', 'ua');
+    if (right) {
+      ua.appendChild(el('span', 'okc', '🎉 إجابتك صحيحة!'));
+    } else {
+      var mine;
+      if (q.type === 'order') {
+        var pk = (quizState.order[i] || []).join(' ');
+        mine = pk ? '«' + pk + '»' : 'بدون إجابة';
+        ua.appendChild(el('span', 'badc', '✗ ترتيبك: ' + mine));
+        ua.appendChild(el('div', '', 'الصحيح: '));
+        var cs = el('span', 'okc en', esc(q.a));
+        cs.style.cursor = 'pointer';
+        cs.onclick = function () { speak(q.a); };
+        ua.lastChild.appendChild(cs);
+      } else {
+        mine = quizState.ans[i];
+        var mineTxt = mine ? (mine === 'Ø' ? 'بدون حرف' : mine) : 'بدون إجابة';
+        var aTxt = q.a === 'Ø' ? 'بدون حرف' : q.a;
+        ua.appendChild(el('span', 'badc', '✗ إجابتك: ' + esc(mineTxt) + ' — الصحيح: ' + esc(aTxt)));
+      }
+    }
+    card.appendChild(ua);
+    card.appendChild(el('div', 'why', '💡 ' + md(q.why)));
+  }
+  return card;
+}
+
+function renderLetterOpts(card, q, i, done) {
+  var opts = el('div', 'opts');
+  ['A', 'B', 'C', 'D'].forEach(function (L) {
+    var b = el('button', 'opt letter', L);
+    if (!done) {
+      if (quizState.ans[i] === L) b.classList.add('sel');
+      b.onclick = function () { quizState.ans[i] = L; render(); };
+    } else {
+      b.disabled = true;
+      if (L === q.a) b.classList.add('ok');
+      else if (quizState.ans[i] === L) b.classList.add('bad');
+    }
+    opts.appendChild(b);
+  });
+  card.appendChild(opts);
+}
+
+function renderOrder(card, q, i, done) {
+  var picked = quizState.order[i] || [];
+  var area = el('div', 'ord-area');
+  if (!picked.length) area.appendChild(el('span', 'ord-ph', 'اضغط الكلمات بالترتيب هنا'));
+  picked.forEach(function (wd, pi) {
+    var b = el('button', 'chip ord-pick', esc(wd));
+    if (!done) b.onclick = function () {
+      picked.splice(pi, 1);
+      quizState.order[i] = picked;
+      render();
+    };
+    area.appendChild(b);
+  });
+  card.appendChild(area);
+  var bank = el('div', 'opts ord-bank');
+  q.words.forEach(function (wd) {
+    var usedCount = picked.filter(function (x) { return x === wd; }).length;
+    var totalCount = q.words.filter(function (x) { return x === wd; }).length;
+    // disable when all copies used
+    var copies = 0;
+    var b = el('button', 'opt', esc(wd));
+    picked.forEach(function () {});
+    if (usedCount >= totalCount) b.disabled = true;
+    if (!done && !b.disabled) b.onclick = function () {
+      picked.push(wd);
+      quizState.order[i] = picked;
+      render();
+    };
+    if (done) b.disabled = true;
+    bank.appendChild(b);
+  });
+  card.appendChild(bank);
 }
 
 /* ---------------- mistakes review ---------------- */
@@ -480,19 +628,18 @@ function renderMistakes() {
   }
   var b = el('button', 'submitb', 'ابدأ اختبار الأخطاء (' + mk.length + ' سؤال)');
   b.onclick = function () {
-    var qs = mk.map(function (m, i) { var q = Object.assign({}, m.q); q._gid = m.key.split(':')[1]; return q; });
-    quizState = { chId: mk[0].ch, qs: qs, ans: {}, done: false, secIdxs: null, mistakesMode: true };
-    view = { name: 'chapter', ch: mk[0].ch, tab: 'quiz' };
-    // render mixed mistakes as one quiz
+    var qs = mk.map(function (m) { var q = Object.assign({}, m.q); q._gid = m.key; return q; });
+    var ch = chapterById(mk[0].ch);
+    quizState = { chId: ch.id, qs: qs, ans: {}, order: {}, done: false, secIdxs: null, mistakesMode: true };
     app.innerHTML = '';
     var hh = el('div', 'chead');
     var bb = el('button', 'back', '→ رجوع');
-    bb.onclick = function () { view = { name: 'home' }; render(); };
+    bb.onclick = function () { quizState = null; view = { name: 'home' }; render(); };
     hh.appendChild(bb);
     hh.appendChild(el('div', 't', 'اختبار الأخطاء'));
     app.appendChild(hh);
     var ww = el('div', 'wrap fadein');
-    renderQuiz(ww, chapterById(mk[0].ch));
+    renderQuiz(ww, ch);
     app.appendChild(ww);
   };
   w.appendChild(b);
@@ -509,7 +656,7 @@ function checkSwitch() {
       document.getElementById('killed').style.display = killed ? 'flex' : 'none';
       if (killed) document.getElementById('killed-msg').textContent = s.message || '';
     })
-    .catch(function () { /* offline or unreachable: keep app usable */ });
+    .catch(function () {});
 }
 
 /* ---------------- router ---------------- */
