@@ -80,6 +80,21 @@ window.ER_CH10 = {
         { s: 'ترجم: اشتريت هدية جميلة لأخي أمس.', a: 'I bought a beautiful gift for my brother yesterday.', pool: ['I bought a beautiful gift for my brother yesterday.', 'I bought a gift beautiful for my brother yesterday.', 'I buyed a beautiful gift for my brother yesterday.', 'I bought for my brother a gift beautiful yesterday.'], why: 'bought + a beautiful gift + for my brother + yesterday' }
       ]
     }
+    ,
+    {
+      id: 'c10s4', title: 'غرفة التدريب: ترجم بإيدك',
+      blocks: [
+        { t: 'p', ar: 'طبّق الخطوات الخمس بنفسك: اقرأ ← نواة ← رتّب ← تفاصيل ← راجع. اكتب الترجمة واضغط تحقّق.' },
+        { t: 'write', title: '6 جمل بتتدرج', items: [
+          { ar: 'أنا أدرس الإنجليزية كل يوم.', en: 'I study English every day', hint: 'عادة → مضارع بسيط' },
+          { ar: 'هي تقرأ كتاباً ممتعاً الآن.', en: 'She is reading an interesting book now', hint: 'الآن → مستمر' },
+          { ar: 'زرنا أقاربنا الأسبوع الماضي.', en: 'We visited our relatives last week', hint: 'ماضي بسيط' },
+          { ar: 'أخي يعمل في مستشفى كبير منذ سنتين.', en: 'My brother has worked in a big hospital for two years', hint: 'for + مدة → مضارع تام' },
+          { ar: 'عندما وصلت إلى البيت، كانت أمي تطبخ العشاء.', en: 'When I arrived home, my mother was cooking dinner', hint: 'حدث طويل بالخلفية + قصير بيقطعه' },
+          { ar: 'رغم أن الامتحان كان صعباً، نجح جميع الطلاب الذين درسوا بجد.', en: 'Although the exam was difficult, all the students who studied hard succeeded', hint: 'تابعة + مستقلة + who' }
+        ]}
+      ]
+    }
   ],
   quiz: []
 };

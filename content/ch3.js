@@ -170,6 +170,10 @@ window.ER_CH3 = {
         { s: 'He is an honest and hardworking man.', a: 'صحيحة كما هي', pool: ['a honest', 'an honest', 'صحيحة كما هي'], why: 'honest h ساكتة → an ✓ الجملة أصلاً صحيحة!' },
         { s: 'I need an European dictionary.', a: 'a European', pool: ['a European', 'an European', 'صحيحة كما هي'], why: 'European = "يوروبيان" → a. الجملة غلط' },
         { s: 'She has a unique way of solving problems.', a: 'صحيحة كما هي', pool: ['a unique', 'an unique', 'صحيحة كما هي'], why: 'unique = "يونيك" → a ✓ الجملة أصلاً صحيحة!' }
+      ,
+        { s: 'She is ___ MP in the parliament.', a: 'an', pool: ['an', 'a', 'the', 'no article'], why: 'MP صوتها إم-بي، تبدأ بصوت متحرك → an' },
+        { s: 'He made ___ unusual decision.', a: 'an', pool: ['an', 'a', 'the', 'no article'], why: 'unusual صوتها أن- → an' },
+        { s: '___ honesty is the best policy.', a: 'no article', pool: ['no article', 'An', 'The', 'A'], why: 'اسم مجرد بمعنى عام → بدون أداة' }
       ]
     }
   ],

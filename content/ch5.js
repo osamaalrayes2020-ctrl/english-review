@@ -82,6 +82,10 @@ window.ER_CH5 = {
         { type: 'wp', parts: ['Everyone', 'have', 'to study hard', 'if they want to pass the exam'], a: 'B', why: 'Everyone = مفرد → has to' },
         { type: 'wp', parts: ['Neither of the girls', 'have', "a pen, so she can't", 'write the exam'], a: 'B', why: 'Neither of = مفرد → has' },
         { type: 'wp', parts: ['Each of the teachers', "don't usually", 'give homework', 'on Fridays in the evening'], a: 'B', why: 'Each of = مفرد → doesn\'t usually' }
+      ,
+        { s: 'None of the answers ___ correct.', a: 'is', pool: ['is', 'are', 'were', 'be'], why: 'none = مفرد → is' },
+        { s: 'Every student ___ a book.', a: 'has', pool: ['has', 'have', 'are having', 'having'], why: 'every = مفرد → has' },
+        { s: 'A number of people ___ waiting outside.', a: 'are', pool: ['are', 'is', 'was', 'has'], why: 'a number of = بعض → جمع' }
       ]
     }
   ],

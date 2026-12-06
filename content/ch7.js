@@ -84,6 +84,11 @@ window.ER_CH7 = {
         { s: 'كيف بتنطق worked؟', a: '/t/', pool: ['/t/', '/d/', '/ɪd/', 'work'], why: 'صوت k غير رنان → /t/' },
         { s: 'كيف بتنطق played؟', a: '/d/', pool: ['/d/', '/t/', '/ɪd/', 'play'], why: 'آخر صوت متحرك رنان → /d/' },
         { s: 'كيف بتنطق decided؟', a: '/ɪd/', pool: ['/ɪd/', '/t/', '/d/', 'decide'], why: 'بينتهي بصوت d → /ɪd/' }
+      ,
+    ,
+    { s: 'While I ___ home, it started to rain.', a: 'was walking', pool: ['was walking', 'walked', 'walk', 'am walking'], why: 'حدث طويل بالخلفية → ماضي مستمر' },
+    { s: 'She ___ her keys, so she could not open the door.', a: 'had lost', pool: ['had lost', 'has lost', 'loses', 'is losing'], why: 'فقدان صار قبل الوصول → ماضي تام' },
+    { s: 'The film ___ before we arrived.', a: 'had started', pool: ['had started', 'has started', 'starts', 'is starting'], why: 'حدثان بالماضي: الأقدم ماضي تام' }
       ]
     }
   ],

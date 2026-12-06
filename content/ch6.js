@@ -80,6 +80,10 @@ window.ER_CH6 = {
         { s: 'The shop ___ at 10:00 every night.', a: 'closes', pool: ['closes', 'is closing', 'has closed', 'close'], why: 'جدول ثابت → بسيط' },
         { s: 'We ___ an exam next week.', a: 'have', pool: ['have', 'are having in', 'has', 'having'], why: 'ترتيب ثابت → بسيط + next week بدون in' },
         { s: 'My father ___ a new car.', a: 'has got', pool: ['has got', 'is having', 'have got', 'having'], why: 'امتلاك = حالة → بسيط' }
+      ,
+        { s: 'She ___ here since 2021.', a: 'has lived', pool: ['has lived', 'lives', 'is living', 'lived'], why: 'since + نقطة بداية → مضارع تام' },
+        { s: 'Look! It ___ .', a: 'is raining', pool: ['is raining', 'rains', 'has rained', 'rain'], why: 'حدث صاير هلأ → مستمر' },
+        { s: 'How long ___ English?', a: 'have you been studying', pool: ['have you been studying', 'you study', 'did you study', 'are you study'], why: 'سؤال عن المدة المستمرة → مضارع تام مستمر' }
       ]
     }
   ],
