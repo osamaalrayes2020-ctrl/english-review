@@ -385,7 +385,7 @@ function renderLearn(w, ch) {
   au.controls = true;
   au.preload = 'none';
   au.src = 'audio/' + ch.id + '.mp3';
-  var pb = el('button', 'playbtn', '▶  اضغط هنا واسمع شرح الدرس بصوت مينة');
+  var pb = el('button', 'playbtn', '▶  اضغط هنا واسمع شرح الدرس');
   pb.onclick = function () { au.style.display = 'block'; pb.style.display = 'none'; au.play(); };
   au.addEventListener('error', function () { ac.style.display = 'none'; });
   ac.appendChild(pb);
