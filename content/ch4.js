@@ -109,6 +109,39 @@ window.ER_CH4 = {
         { s: 'I ___, I need a break right now.', a: "can't take any more", pool: ["can't take any more", 'hold my temper', 'dearly love', 'burst my bubble'], why: 'مش قادر أتحمّل = can\'t take any more' }
       ]
     }
+    ,
+    {
+      id: 'c4s4', title: 'عائلة الغضب الكاملة + جمل المعلم',
+      blocks: [
+        { t: 'group', title: 'تعابير جديدة من عائلة الأعصاب', items: [
+          { en: 'a short fuse', ar: 'فتيل قصير = بيعصب بسرعة' },
+          { en: 'a long fuse', ar: 'فتيل طويل = صبور، صعب يعصب' },
+          { en: 'get under my skin', ar: 'يضايقني ويستفزني بعمق' },
+          { en: 'pet peeve', ar: 'الشي اللي بيستفزك أكثر من غيره' },
+          { en: 'bubbling with rage', ar: 'بيغلي من الغضب (جوّاته)' },
+          { en: 'blow my mind', ar: 'يفجّر ذهني / يبهرني تماماً' },
+          { en: 'easy-going', ar: 'سهل المعشر، مرتاح الأعصاب' }
+        ]},
+        { t: 'note', ar: 'ملاحظة القواعد: happy صفة، وبتوصف الاسم. لما توصف **الفعل** بتصير حال: happily. القاعدة: الصفة + ly، والـ y بتقلب i. he is happy لكن he sang happily.' },
+        { t: 'group', title: 'جمل المعلم مع الشرح', items: [
+          { en: 'They lived happily ever after.', ar: 'عاشوا بسعادة للأبد — happily حال بتوصف الفعل lived' },
+          { en: 'He sang happily.', ar: 'غنّى بسعادة — نفس القاعدة: happy → happily' },
+          { en: 'I hate to burst your bubble, but the exam is tomorrow, not next week.', ar: 'آسف أخيّب حماسك، بس الامتحان بكرة مش الأسبوع الجاي — burst your bubble = تخيّب ظنه الحلو' },
+          { en: 'He looked calm on the outside, but he was bubbling with rage on the inside.', ar: 'طلع هادي من برّا، بس كان بيغلي غضب من جوّا — التقابل بين outside و inside هو سر الجملة' },
+          { en: 'I consider myself pretty easy-going with a long fuse, so not much gets under my skin. However, people who interrupt others while speaking really push my buttons — that is definitely my biggest pet peeve.', ar: 'أنا سهل المعشر وفتيلي طويل، فقليل اللي بيستفزني. بس اللي بيقاطعوا الناس وهي بتحكي بيوقعوا عصبيتي — هاي أكثر حاجة بتستفزني' },
+          { en: 'Something that truly blew my mind in my field of study is how tiny details can completely alter the final outcome. It really burst my bubble about how simple I thought the subject was at first.', ar: 'اللي فجّر ذهني بتخصصي إنه تفاصيل صغيرة بتغيّر النتيجة كلياً. وهاد كسّر صورتي عن إنه الموضوع سهل' }
+        ]},
+        { t: 'note', ar: 'طريقة الحفظ: خد جملة المعلم الكاملة واحفظها زي ما هي. التعبير المحفوظ جوّا جملة بيثبت أضعاف التعبير المحفوظ لحاله.' }
+      ],
+      quiz: [
+        { s: 'He has ___, so he gets angry very fast.', a: 'a short fuse', pool: ['a short fuse', 'a long fuse', 'a pet peeve', 'an easy-going'], why: 'فتيل قصير = بيعصب بسرعة' },
+        { s: 'Slow internet really ___. (بيستفزني بعمق)', a: 'gets under my skin', pool: ['gets under my skin', 'blows my mind', 'bursts my bubble', 'holds my temper'], why: 'get under my skin = يستفز بعمق' },
+        { s: 'My biggest ___ is people talking loudly on the phone.', a: 'pet peeve', pool: ['pet peeve', 'long fuse', 'rage', 'handle'], why: 'pet peeve = أكثر شي بيستفزك' },
+        { s: 'She looked calm, but she was ___ with rage inside.', a: 'bubbling', pool: ['bubbling', 'blowing', 'bursting', 'flying'], why: 'bubbling with rage = تغلي غضب' },
+        { s: 'They lived happily ever ___.', a: 'after', pool: ['after', 'later', 'more', 'long'], why: 'تعبير ثابت: happily ever after' },
+        { s: 'He sang ___. (بسعادة)', a: 'happily', pool: ['happily', 'happy', 'happyness', 'happier'], why: 'حال بتوصف الفعل: happy → happily' }
+      ]
+    }
   ],
   quiz: []
 };

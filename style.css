@@ -385,3 +385,22 @@ mark{
 }
 .cathead::before{content:'✦';color:var(--gold2)}
 .cathead::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+
+/* v4: step mode + audio card */
+.audiocard{margin:14px 4px;padding:14px 14px 10px;border:1px solid var(--gold2);border-radius:14px;background:var(--paper2);box-shadow:var(--shadow)}
+.audiocard audio{width:100%;margin-top:8px;height:42px;display:block}
+.au-t{font-weight:800;color:var(--navy);font-size:15px}
+.au-s{font-size:12.5px;color:var(--muted);margin-top:2px}
+.prog{margin:16px 4px 4px}
+.progbar{height:8px;background:var(--gold-soft);border-radius:99px;overflow:hidden}
+.progfill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px;transition:width .3s}
+.progtxt{font-size:13px;color:var(--navy);margin-top:6px;font-weight:700;text-align:center}
+.stepnav{display:flex;gap:10px;margin:16px 4px 6px}
+.stepb{flex:1;padding:12px;border-radius:12px;border:1px solid var(--gold2);background:var(--paper2);font-weight:800;color:var(--navy);cursor:pointer;font-family:inherit;font-size:14px}
+.stepb.gold{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stepb.plain{border-style:dashed;font-weight:600;color:var(--muted)}
+.stepb:disabled{opacity:.35;cursor:default}
+details.stepidx{margin:10px 4px;background:var(--paper2);border:1px dashed var(--gold2);border-radius:12px;padding:8px 12px}
+details.stepidx summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:13.5px}
+details.stepidx a{display:block;padding:7px 4px;color:var(--ink);text-decoration:none;font-size:13.5px;border-top:1px solid var(--gold-soft)}
+details.stepidx a.cur{color:var(--gold);font-weight:800}

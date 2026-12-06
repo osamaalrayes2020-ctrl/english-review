@@ -74,6 +74,33 @@ window.ER_CH19 = {
         { s: 'They decided to ___ a better price.', a: 'negotiate', pool: ['negotiate', 'assume', 'offend', 'bother'], why: 'يتفاوضوا = negotiate' }
       ]
     }
+    ,
+    {
+      id: 'c19s3', title: 'كلمات مرحة مكررة (من لوح المعلمة)',
+      blocks: [
+        { t: 'note', ar: 'الإنجليزية بتحب الكلمات المزدوجة اللي بتغني (reduplication). بتسمعها بالأفلام والحكي اليومي، وبعضها بيعني "جداً" وبعضها إله معنى خاص. احفظها قطعة وحدة زي الأغاني.' },
+        { t: 'group', title: 'بمعنى "جداً"', items: [
+          { en: 'chop chop', ar: 'بسرعة جداً — يلا بسرعة!' },
+          { en: 'super duper', ar: 'رهيب جداً جداً' },
+          { en: 'teeny weeny', ar: 'صغير جداً' }
+        ]},
+        { t: 'group', title: 'معاني خاصة', items: [
+          { en: 'easy peasy', ar: 'سهل جداً — سهل خرطوشة' },
+          { en: 'wishy washy', ar: 'متردد، مش حاسم رأيه' },
+          { en: 'hurly burly', ar: 'ضوضاء وضجة' },
+          { en: 'helter skelter', ar: 'هرج ومرج / بفوضى' },
+          { en: 'willy nilly', ar: 'غصب عنك / شئت أو أبيت' },
+          { en: 'hocus pocus', ar: 'كذب وخداع (شعوذة)' },
+          { en: 'mumbo jumbo', ar: 'كلام فاضي وغير مفهوم' }
+        ]}
+      ],
+      quiz: [
+        { s: 'Come on, ___! We are late. (بسرعة جداً)', a: 'chop chop', pool: ['chop chop', 'wishy washy', 'mumbo jumbo', 'hocus pocus'], why: 'chop chop = very quickly' },
+        { s: 'The exam was ___ — I finished in ten minutes.', a: 'easy peasy', pool: ['easy peasy', 'hurly burly', 'willy nilly', 'helter skelter'], why: 'easy peasy = سهل جداً' },
+        { s: 'He can never decide. He is so ___.', a: 'wishy washy', pool: ['wishy washy', 'teeny weeny', 'super duper', 'chop chop'], why: 'wishy washy = متردد مش حاسم' },
+        { s: 'Stop talking ___ and explain the plan clearly. (كلام فاضي)', a: 'mumbo jumbo', pool: ['mumbo jumbo', 'easy peasy', 'teeny weeny', 'super duper'], why: 'mumbo jumbo = كلام غير مفهوم' }
+      ]
+    }
   ],
   quiz: []
 };

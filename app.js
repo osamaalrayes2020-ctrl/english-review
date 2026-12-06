@@ -7,7 +7,7 @@ var CHAPTERS = [
   window.ER_CH1, window.ER_CH2, window.ER_CH3, window.ER_CH4, window.ER_CH5,
   window.ER_CH6, window.ER_CH7, window.ER_CH8, window.ER_CH9, window.ER_CH10,
   window.ER_CH11, window.ER_CH12, window.ER_CH13, window.ER_CH14, window.ER_CH15,
-  window.ER_CH16, window.ER_CH17, window.ER_CH18, window.ER_CH19
+  window.ER_CH16, window.ER_CH17, window.ER_CH18, window.ER_CH19, window.ER_CH20
 ].filter(Boolean);
 
 /* ---------------- state ---------------- */
@@ -243,7 +243,7 @@ function chapterCard(ch) {
     pr.appendChild(el('span', 'pct', 'لم يُختبر بعد — ابدأ الآن'));
   }
   c.appendChild(pr);
-  c.onclick = function () { view = { name: 'chapter', ch: ch.id, tab: 'learn' }; render(); window.scrollTo(0, 0); };
+  c.onclick = function () { view = { name: 'chapter', ch: ch.id, tab: 'learn', step: 0 }; render(); window.scrollTo(0, 0); };
   return c;
 }
 function renderHome() {
@@ -261,7 +261,7 @@ function renderHome() {
   var w = el('div', 'wrap fadein');
   var HOME_GROUPS = [
     ['حروف الجر — قاعدة الدوائر', ['ch1', 'ch2']],
-    ['القواعد الذهبية', ['ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch9', 'ch15']],
+    ['القواعد الذهبية', ['ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch9', 'ch15', 'ch20']],
     ['المفردات والمحادثة', ['ch8', 'ch14', 'ch16', 'ch18', 'ch19']],
     ['المهارات: ترجمة · قراءة · وقت', ['ch10', 'ch13', 'ch12']],
     ['التدريب والامتحان', ['ch11', 'ch17']]
@@ -322,32 +322,101 @@ function renderChapter() {
   app.appendChild(w);
 }
 
+function renderSectionCard(w, ch, si) {
+  var s = ch.sections[si];
+  var sec = el('div', 'sec');
+  sec.id = s.id;
+  sec.appendChild(el('div', 'sec-h', esc(s.title)));
+  s.blocks.forEach(function (b) { if (R[b.t]) sec.appendChild(R[b.t](b)); });
+  if (s.quiz && s.quiz.length) {
+    var qb = el('button', 'submitb gold', 'اختبر نفسك: ' + s.title + ' (' + s.quiz.length + ' سؤال)');
+    qb.onclick = function () { startQuiz(ch, [si]); };
+    sec.appendChild(qb);
+  }
+  w.appendChild(sec);
+}
+
 function renderLearn(w, ch) {
   w.appendChild(el('div', 'noteb', md(ch.intro)));
-  var nav = el('div', 'sec-nav');
-  ch.sections.forEach(function (s, i) {
-    var a = el('a', '', esc((i + 1) + '. ' + s.title));
-    a.href = '#' + s.id;
-    nav.appendChild(a);
-  });
-  w.appendChild(nav);
 
-  ch.sections.forEach(function (s, si) {
-    var sec = el('div', 'sec');
-    sec.id = s.id;
-    sec.appendChild(el('div', 'sec-h', esc(s.title)));
-    s.blocks.forEach(function (b) { if (R[b.t]) sec.appendChild(R[b.t](b)); });
-    if (s.quiz && s.quiz.length) {
-      var qb = el('button', 'submitb gold', 'اختبر نفسك: ' + s.title + ' (' + s.quiz.length + ' سؤال)');
-      qb.onclick = function () { startQuiz(ch, [si]); };
-      sec.appendChild(qb);
+  var ac = el('div', 'audiocard');
+  ac.appendChild(el('div', 'au-t', '🎧 الشرح الصوتي مع مينة'));
+  ac.appendChild(el('div', 'au-s', 'شرح الدرس كأن حدا قاعد جنبك — الصوت بيُحمَّل بس لما تضغط تشغيل'));
+  var au = el('audio');
+  au.controls = true;
+  au.preload = 'none';
+  au.src = 'audio/' + ch.id + '.mp3';
+  au.addEventListener('error', function () { ac.style.display = 'none'; });
+  ac.appendChild(au);
+  w.appendChild(ac);
+
+  var n = ch.sections.length;
+
+  if (view.all) {
+    ch.sections.forEach(function (s, si) {
+      renderSectionCard(w, ch, si);
+      w.appendChild(el('div', 'stars-sep', '✦ ✦ ✦'));
+    });
+    var b2 = el('button', 'stepb', 'ارجع لنمط الخطوات');
+    b2.onclick = function () { view.all = false; renderChapter(); window.scrollTo(0, 0); };
+    w.appendChild(b2);
+  } else {
+    var si = view.step || 0;
+    if (si >= n) si = n - 1;
+    if (si < 0) si = 0;
+
+    var pg = el('div', 'prog');
+    var pgb = el('div', 'progbar');
+    var pgf = el('div', 'progfill');
+    pgf.style.width = Math.round(((si + 1) / n) * 100) + '%';
+    pgb.appendChild(pgf);
+    pg.appendChild(pgb);
+    pg.appendChild(el('div', 'progtxt', 'الخطوة ' + (si + 1) + ' من ' + n));
+    w.appendChild(pg);
+
+    if (n > 1) {
+      var dt = el('details', 'stepidx');
+      dt.appendChild(el('summary', '', 'فهرس خطوات الدرس — اضغط للقفز لأي خطوة'));
+      ch.sections.forEach(function (s, k) {
+        var a = el('a', k === si ? 'cur' : '', esc((k + 1) + '. ' + s.title));
+        a.href = '#';
+        a.onclick = function (e) { e.preventDefault(); view.step = k; store.set('er.step.' + ch.id, k); renderChapter(); window.scrollTo(0, 0); };
+        dt.appendChild(a);
+      });
+      w.appendChild(dt);
     }
-    w.appendChild(sec);
-    w.appendChild(el('div', 'stars-sep', '✦ ✦ ✦'));
-  });
+
+    renderSectionCard(w, ch, si);
+
+    var nv = el('div', 'stepnav');
+    var prev = el('button', 'stepb', 'السابق');
+    prev.disabled = si === 0;
+    prev.onclick = function () { view.step = si - 1; store.set('er.step.' + ch.id, si - 1); renderChapter(); window.scrollTo(0, 0); };
+    nv.appendChild(prev);
+    if (si < n - 1) {
+      var nxt = el('button', 'stepb gold', 'التالي');
+      nxt.onclick = function () { view.step = si + 1; store.set('er.step.' + ch.id, si + 1); renderChapter(); window.scrollTo(0, 0); };
+      nv.appendChild(nxt);
+    } else {
+      var fin = el('button', 'stepb gold', ch.quiz && ch.quiz.length ? 'خلّصت الدرس — اختبر نفسك' : 'خلّصت الدرس ✓');
+      fin.onclick = function () {
+        store.set('er.step.' + ch.id, 0);
+        if (ch.quiz && ch.quiz.length) { view.tab = 'quiz'; quizState = null; }
+        renderChapter(); window.scrollTo(0, 0);
+      };
+      nv.appendChild(fin);
+    }
+    w.appendChild(nv);
+
+    if (n > 1) {
+      var allb = el('button', 'stepb plain', 'شوف الدرس كامل صفحة وحدة');
+      allb.onclick = function () { view.all = true; renderChapter(); window.scrollTo(0, 0); };
+      w.appendChild(allb);
+    }
+  }
 
   if (ch.quiz && ch.quiz.length) {
-    var done = el('button', 'submitb', 'خلّصت الشرح — خليني أختبر كل الفصل');
+    var done = el('button', 'submitb', 'اختبار الفصل الكامل (' + ch.quiz.length + ' سؤال)');
     done.onclick = function () { startQuiz(ch, null); };
     w.appendChild(done);
   }
